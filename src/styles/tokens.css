@@ -1,0 +1,13 @@
+:root {
+  --bg: #08090b;
+  --bg-raised: #0d0e11;
+  --card: #0c0d10;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --text: #f4f4f0;
+  --muted: #f4f4f0;
+  --green: #5cff3a;
+  --orange: #ff4a0a;
+  --bar: linear-gradient(90deg, #ff4a0a, #e8c300 55%, #7dff2e);
+  color-scheme: dark;
+}
