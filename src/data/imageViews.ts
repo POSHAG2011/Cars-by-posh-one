@@ -8,6 +8,8 @@ export const VIEW_KEYS = [
   'rear-side',
   'ceiling',
   'doors',
+  'top',
+  'engine',
   'extra',
 ] as const;
 
@@ -25,7 +27,14 @@ export const REQUIRED_VIEW_KEYS = [
  * Bonus views. Their tags can stand inside a plain block: they give that one picture its
  * label, take no position, and are never counted as a missing view.
  */
-export const BONUS_VIEW_KEYS: readonly ViewKey[] = ['front-side', 'rear-side', 'ceiling', 'doors'];
+export const BONUS_VIEW_KEYS: readonly ViewKey[] = [
+  'front-side',
+  'rear-side',
+  'ceiling',
+  'doors',
+  'top',
+  'engine',
+];
 
 export function isBonusViewTag(word: string | null): boolean {
   const view = word === null ? null : parseViewTag(word);
@@ -42,6 +51,8 @@ export const VIEW_LABELS: Record<ViewKey, string> = {
   'rear-side': 'Rear side',
   ceiling: 'Ceiling',
   doors: 'Doors',
+  top: 'Top',
+  engine: 'Engine',
   extra: 'Extra',
 };
 
@@ -55,6 +66,8 @@ export const VIEW_SHORT: Record<ViewKey, string> = {
   'rear-side': 'RS',
   ceiling: 'C',
   doors: 'D',
+  top: 'T',
+  engine: 'E',
   extra: 'X',
 };
 
@@ -68,6 +81,8 @@ export const VIEW_TAGS: Record<ViewKey, string> = {
   'rear-side': '[rs]',
   ceiling: '[c]',
   doors: '[d]',
+  top: '[t]',
+  engine: '[e]',
   extra: '[x]',
 };
 
@@ -94,6 +109,11 @@ const TAG_ALIAS_MAP: Record<string, ViewKey> = {
   ceiling: 'ceiling',
   d: 'doors',
   doors: 'doors',
+  t: 'top',
+  top: 'top',
+  'from above': 'top',
+  e: 'engine',
+  engine: 'engine',
   x: 'extra',
   extra: 'extra',
 };

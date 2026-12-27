@@ -6,7 +6,7 @@ import { getCarGalleryImages, getCarGalleryViews } from '../lib/images';
 
 test('every checked picture row fits its car', () => {
   const rows = PICTURE_LABEL_ROWS.trim().split('\n').filter(Boolean);
-  assert.equal(rows.length, 207);
+  assert.equal(rows.length, 267);
   for (const row of rows) {
     const [id, letters] = row.split(' ');
     const car = ALL_CARS.find((c) => c.id === id);

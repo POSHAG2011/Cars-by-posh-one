@@ -237,13 +237,13 @@ Porsche 911 GT3 (996.2): https://a.com/1.jpg, https://a.com/2.jpg
   assert.equal(parsed.report.viewCoverage.tagProblems.length, 0);
 });
 
-test('Porsche 911 GT3 (996.2) keeps its 7 untouched images and primary hero comes from them', () => {
+test('Porsche 911 GT3 (996.2) shows its 8 checked images and primary hero comes from them', () => {
   const gt3 = ALL_CARS.find((c) => c.id === 'porsche-911-gt3-996-2');
   assert.ok(gt3);
-  assert.equal(getCarConfiguredImageUrls(gt3).length, 7);
-  assert.equal(getCarGalleryImages(gt3).length, 7);
-  assert.equal(getCarGalleryViews(gt3).length, 7);
-  assert.ok(getCarGalleryViews(gt3).every((v) => v === null));
+  assert.equal(getCarConfiguredImageUrls(gt3).length, 8);
+  assert.equal(getCarGalleryImages(gt3).length, 8);
+  assert.equal(getCarGalleryViews(gt3).length, 8);
+  assert.deepEqual(getCarGalleryViews(gt3), ['front', 'front', 'front', 'side', 'rear', 'front-interior', 'front-interior', 'top']);
   assert.equal(getCarPrimaryImageSources(gt3)[0], getCarConfiguredImageUrls(gt3)[0]);
 });
 
@@ -293,7 +293,7 @@ test('A comma glued to the next link separates, any other comma stays inside the
 
   for (const block of RAW_IMAGE_URL_LINES.trim().split('\n\n')) {
     if (!/https?:/.test(block)) continue; // brand heading
-    assert.match(block, /^[^\n]+?: (?:https?:\/\/\S+|-)(?:, (?:(?:\[(?:fs|rs|c|d)\] )?https?:\/\/\S+|-))*$/, block.slice(0, 60));
+    assert.match(block, /^[^\n]+?: (?:https?:\/\/\S+|-)(?:, (?:(?:\[(?:fs|rs|c|d|t|e)\] )?https?:\/\/\S+|-))*$/, block.slice(0, 60));
     assert.ok(!/ AND /i.test(block) && !block.endsWith(','), block.slice(0, 60));
   }
 });
