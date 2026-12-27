@@ -1,0 +1,374 @@
+PROMPT 15 - DOOR WINDOWS: FRAMELESS OR WITH FRAME, FOR ALL 271 CARS
+Project: "Posh Garage" (Cars by Posh).
+Do the ENTIRE task below in this ONE reply. Do not stop to ask permission, do not split it into batches, do not say "continue". These are SURGICAL EDITS: change only what is named here. No redesign, no new packages, no whole-file rewrites, no picture link changed by hand. The word "order" in this prompt only means the arrangement of cars or pictures on the page.
+
+SEQUENCE: send after Prompt 14 (it needs the Apollo cars and the new McLarens).
+GOAL: every car says whether its door glass is frameless or has a frame. It shows on the car page (Body & Cabin), in Compare (also with "Show differences only"), and as a filter group "Door Windows" with live counts. No roster line is edited: the values live in one lookup file, like the car types.
+
+=====================================================================
+STEP 1 - TWO NEW FILES
+=====================================================================
+Create src/data/windowFrames.ts:
+
+/**
+ * Door windows for every car: is there a frame around the side glass when the door is open?
+ * frameless = bare glass edge; framed = the door has a frame around the glass; none = the car has no side windows.
+ * Every car id must appear exactly once. To correct a car, move its id to another list.
+ * All values were written from general knowledge and still have to be fact-checked by the owner.
+ */
+export type WindowFrame = 'frameless' | 'framed' | 'none' | 'unknown';
+
+export const WINDOW_FRAME_LABELS: Record<WindowFrame, string> = {
+  frameless: 'Frameless',
+  framed: 'With frame',
+  none: 'No side windows',
+  unknown: '—',
+};
+
+/** Options of the "Door windows" filter (cars with an unknown value match none of them). */
+export const WINDOW_FRAME_OPTIONS = ['Frameless', 'With frame', 'No side windows'] as const;
+
+const IDS: Record<WindowFrame, string[]> = {
+  frameless: [
+    'porsche-911-gt3-rs-996', 'porsche-911-gt3-rs-4-0-997', 'porsche-911-gt3-rs-992', 'porsche-carrera-gt',
+    'porsche-taycan-turbo-s', 'porsche-911-gt3-996-2', 'porsche-911-gt3-rs-997-1', 'porsche-911-gt3-rs-997-2',
+    'porsche-911-gt3-rs-991-1', 'porsche-911-gt3-rs-991-2', 'porsche-911-turbo-997-1', 'porsche-cayman-s-987',
+    'porsche-panamera-s-970', 'porsche-918-spyder', 'porsche-911-turbo-s-992', 'porsche-911-gt3-touring-992',
+    'porsche-718-cayman-gt4-rs', 'porsche-911-st-992', 'porsche-taycan-turbo-gt', 'porsche-macan-4-electric',
+    'mclaren-mp4-12c', 'mclaren-720s', 'mclaren-750s', 'mclaren-p1', 'mclaren-650s', 'mclaren-570s', 'mclaren-675lt',
+    'mclaren-600lt', 'mclaren-speedtail', 'mclaren-gt', 'mclaren-765lt', 'mclaren-620r', 'mclaren-artura',
+    'mclaren-750s-spider', 'mclaren-w1', 'mclaren-12c-spider', 'mclaren-650s-spider', 'mclaren-675lt-spider',
+    'mclaren-540c', 'mclaren-570gt', 'mclaren-570s-spider', 'mclaren-600lt-spider', 'mclaren-720s-spider',
+    'mclaren-765lt-spider', 'mclaren-gts', 'mclaren-artura-spider', 'koenigsegg-cc8s', 'koenigsegg-ccx',
+    'koenigsegg-agera-r', 'koenigsegg-regera', 'koenigsegg-jesko', 'koenigsegg-ccr', 'koenigsegg-ccxr',
+    'koenigsegg-agera', 'koenigsegg-agera-s', 'koenigsegg-agera-rs', 'koenigsegg-one-1', 'koenigsegg-jesko-absolut',
+    'koenigsegg-cc850', 'koenigsegg-gemera', 'mercedes-slr-mclaren', 'mercedes-amg-gt-r', 'mercedes-eqs-580-4matic',
+    'mercedes-clk-63-amg-black-series', 'mercedes-sl-65-amg-black-series', 'mercedes-amg-gt-s-c190',
+    'mercedes-amg-gt-63-s-4-door-x290', 'mercedes-cla-45-s-c118', 'mercedes-amg-gt-black-series',
+    'mercedes-sl-63-amg-r232', 'mercedes-eqe-53-amg', 'mercedes-eqs-amg-53', 'bmw-m3-e46', 'bmw-m3-e92', 'bmw-i8',
+    'bmw-ix-xdrive50', 'bmw-z4-m-e86', 'bmw-1m-coupe-e82', 'bmw-m4-gts', 'bmw-m2-f87', 'bmw-m8-competition-f92',
+    'bmw-m4-csl-g82', 'bmw-i4-m50', 'bmw-m2-g87', 'ferrari-f430', 'ferrari-458-italia', 'ferrari-296-gtb',
+    'ferrari-enzo', 'ferrari-laferrari', 'ferrari-purosangue', 'ferrari-575m-maranello',
+    'ferrari-360-challenge-stradale', 'ferrari-612-scaglietti', 'ferrari-599-gtb-fiorano', 'ferrari-f430-scuderia',
+    'ferrari-california', 'ferrari-ff', 'ferrari-f12berlinetta', 'ferrari-458-speciale', 'ferrari-488-gtb',
+    'ferrari-812-superfast', 'ferrari-gtc4lusso', 'ferrari-488-pista', 'ferrari-f8-tributo', 'ferrari-sf90-stradale',
+    'ferrari-roma', 'ferrari-daytona-sp3', 'ferrari-12cilindri', 'ferrari-f80', 'audi-r8-v8-42',
+    'audi-r8-v10-plus-4s', 'audi-tt-rs-8j', 'audi-rs-e-tron-gt', 'audi-rs7-sportback-4g', 'audi-rs5-b8',
+    'audi-tt-rs-8s', 'audi-rs-q8', 'audi-e-tron-gt-quattro', 'audi-rs-e-tron-gt-performance', 'byd-seal',
+    'byd-yangwang-u9', 'byd-yangwang-u9-xtreme', 'lamborghini-gallardo-lp-570-4-superleggera-2010',
+    'lamborghini-huracan-lp-610-4-2014', 'lamborghini-huracan-lp-580-2-2016', 'lamborghini-huracan-performante-2017',
+    'lamborghini-huracan-evo-2019', 'lamborghini-huracan-sto-2021', 'lamborghini-huracan-tecnica-2022',
+    'lamborghini-huracan-sterrato-2023', 'lamborghini-aventador-lp-700-4-2011',
+    'lamborghini-aventador-lp-750-4-superveloce-2015', 'lamborghini-aventador-s-2017',
+    'lamborghini-aventador-svj-2018', 'lamborghini-aventador-ultimae-2021', 'lamborghini-sesto-elemento-2011',
+    'lamborghini-veneno-2013', 'lamborghini-centenario-2016', 'lamborghini-sian-fkp-37-2020',
+    'lamborghini-countach-lpi-800-4-2022', 'lamborghini-fenomeno-2025', 'lamborghini-urus-2018',
+    'lamborghini-urus-performante-2022', 'lamborghini-urus-s-2022', 'lamborghini-urus-se-2024',
+    'lamborghini-revuelto-2023', 'lamborghini-temerario-2024', 'bugatti-veyron-16-4-super-sport-2010',
+    'bugatti-veyron-grand-sport-vitesse-2012', 'bugatti-chiron-2016', 'bugatti-chiron-sport-2018',
+    'bugatti-chiron-pur-sport-2020', 'bugatti-chiron-super-sport-2021', 'bugatti-divo-2018',
+    'bugatti-la-voiture-noire-2019', 'bugatti-centodieci-2022', 'bugatti-mistral-2024', 'bugatti-tourbillon-2026',
+    'aston-martin-one-77-2010', 'aston-martin-rapide-2010', 'aston-martin-vantage-v12-vantage-s-2013',
+    'aston-martin-rapide-s-2013', 'aston-martin-vanquish-2012', 'aston-martin-db9-gt-2016',
+    'aston-martin-db11-v12-2016', 'aston-martin-vanquish-s-2017', 'aston-martin-vantage-2018',
+    'aston-martin-db11-amr-2018', 'aston-martin-dbs-superleggera-2018', 'aston-martin-dbx-2020',
+    'aston-martin-vantage-v12-vantage-2022', 'aston-martin-dbx-707-2022', 'aston-martin-db12-2023',
+    'aston-martin-dbs-770-ultimate-2023', 'aston-martin-vantage-2024', 'aston-martin-vanquish-2024',
+    'aston-martin-valhalla-2025', 'rolls-royce-wraith-2013', 'rolls-royce-dawn-2016',
+    'rolls-royce-wraith-black-badge-2016', 'rolls-royce-boat-tail-2021', 'rolls-royce-spectre-2023',
+  ],
+  framed: [
+    'porsche-cayenne-s-955', 'porsche-macan-s-95b', 'mercedes-sls-amg', 'mercedes-amg-one', 'mercedes-g63-amg-w463a',
+    'mercedes-c63-amg-w204', 'mercedes-a45-amg-w176', 'mercedes-e63-s-w213', 'mercedes-c63-s-e-performance-w206',
+    'mercedes-g-580-eq', 'bmw-m3-competition-g80', 'bmw-xm', 'bmw-m5-e60', 'bmw-m3-f80', 'bmw-m5-competition-f90',
+    'bmw-m3-touring-g81', 'bmw-i7-m70', 'bmw-x5-m-e70', 'audi-rs6-avant-c8', 'audi-rs4-b7', 'audi-rs6-avant-c6-v10',
+    'audi-rs6-avant-c7', 'audi-rs3-8p', 'audi-rs3-8v', 'audi-rs-q3', 'audi-rs3-8y', 'byd-han-ev', 'byd-dolphin',
+    'byd-qin', 'byd-tang', 'byd-han-dm', 'byd-song-plus-dmi', 'byd-qin-plus-dmi', 'byd-seal-u-dmi', 'byd-denza-d9',
+    'byd-leopard-5', 'byd-dolphin-mini', 'byd-yangwang-u8', 'byd-seal-06', 'byd-sealion-7', 'bugatti-bolide-2024',
+    'aston-martin-vulcan-2015', 'aston-martin-valkyrie-2021', 'aston-martin-valkyrie-lmh', 'rolls-royce-ghost-2010',
+    'rolls-royce-ghost-2020', 'rolls-royce-phantom-viii-2017', 'rolls-royce-cullinan-2018',
+    'rolls-royce-phantom-series-ii-2022', 'rolls-royce-cullinan-series-ii-2024', 'rolls-royce-ghost-series-ii-2024',
+    'mclaren-senna', 'mclaren-sabre', 'land-rover-range-rover-supercharged-l322-2010',
+    'land-rover-range-rover-sport-supercharged-l320-2010', 'land-rover-range-rover-evoque-si4-l538-2011',
+    'land-rover-range-rover-supercharged-l405-2013', 'land-rover-range-rover-sport-supercharged-l494-2013',
+    'land-rover-discovery-sport-si4-2014', 'land-rover-range-rover-sport-svr-2015',
+    'land-rover-range-rover-velar-p380-r-dynamic-2017', 'land-rover-discovery-supercharged-v6-l462-2017',
+    'land-rover-range-rover-velar-svautobiography-dynamic-2018',
+    'land-rover-range-rover-svautobiography-dynamic-l405-2018', 'land-rover-range-rover-evoque-p250-l551-2019',
+    'land-rover-defender-110-p400-2020', 'land-rover-range-rover-p530-l460-2022',
+    'land-rover-range-rover-sport-p530-l461-2022', 'land-rover-defender-110-v8-2022',
+    'land-rover-range-rover-sport-sv-2024', 'land-rover-defender-octa-2024', 'apollo-gumpert-apollo',
+    'apollo-gumpert-apollo-sport-2007', 'apollo-gumpert-apollo-race-2007', 'apollo-gumpert-apollo-hybrid-2008',
+    'apollo-gumpert-apollo-speed-2009', 'apollo-gumpert-apollo-s-2009', 'apollo-gumpert-apollo-enraged-2012',
+    'apollo-gumpert-apollo-r-2012', 'apollo-n-2016', 'apollo-gumpert-tornante-2011', 'apollo-intensa-emozione-2019',
+  ],
+  none: [
+    'mclaren-elva',
+  ],
+  unknown: [
+    'apollo-gumpert-explosion-2014', 'apollo-arrow-2016', 'apollo-project-evo-2021', 'apollo-evision-s-2021',
+    'apollo-g2j-2022', 'apollo-evo-2026',
+  ],
+};
+
+/** The least certain values: fact-check these first. */
+export const WINDOW_FRAME_CHECK_FIRST: string[] = [
+    'porsche-macan-4-electric', 'mclaren-p1', 'mclaren-senna', 'mclaren-speedtail', 'mclaren-w1', 'mclaren-sabre',
+    'koenigsegg-gemera', 'mercedes-sls-amg', 'mercedes-amg-one', 'mercedes-eqe-53-amg', 'ferrari-enzo',
+    'ferrari-laferrari', 'ferrari-purosangue', 'ferrari-daytona-sp3', 'ferrari-f80', 'byd-seal', 'byd-yangwang-u9',
+    'byd-seal-06', 'byd-sealion-7', 'byd-yangwang-u9-xtreme', 'lamborghini-sesto-elemento-2011',
+    'lamborghini-veneno-2013', 'bugatti-bolide-2024', 'aston-martin-vulcan-2015', 'aston-martin-valkyrie-2021',
+    'aston-martin-valkyrie-lmh', 'aston-martin-valhalla-2025', 'apollo-gumpert-apollo',
+    'apollo-gumpert-apollo-sport-2007', 'apollo-gumpert-apollo-race-2007', 'apollo-gumpert-apollo-hybrid-2008',
+    'apollo-gumpert-apollo-speed-2009', 'apollo-gumpert-apollo-s-2009', 'apollo-gumpert-tornante-2011',
+    'apollo-gumpert-apollo-enraged-2012', 'apollo-gumpert-apollo-r-2012', 'apollo-gumpert-explosion-2014',
+    'apollo-n-2016', 'apollo-arrow-2016', 'apollo-intensa-emozione-2019', 'apollo-project-evo-2021',
+    'apollo-evision-s-2021', 'apollo-g2j-2022', 'apollo-evo-2026',
+];
+
+const FRAME_BY_ID: Record<string, WindowFrame> = {};
+for (const frame of Object.keys(IDS) as WindowFrame[]) {
+  for (const id of IDS[frame]) FRAME_BY_ID[id] = frame;
+}
+
+export function getWindowFrame(carId: string): WindowFrame {
+  return FRAME_BY_ID[carId] ?? 'unknown';
+}
+
+export function getWindowFrameLabel(carId: string): string {
+  return WINDOW_FRAME_LABELS[getWindowFrame(carId)];
+}
+
+/** Used by the test: every id with the number of times it is listed. */
+export const WINDOW_FRAME_IDS: string[] = Object.values(IDS).flat();
+
+Create src/data/windowFrames.test.ts:
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DEFAULT_EXTRA_FILTERS } from '../lib/filterExtras';
+import { countOptions, DEFAULT_FILTERS, filterAndSortCars, hasActiveFilters } from '../lib/filters';
+import { ALL_CARS } from './index';
+import {
+  getWindowFrame,
+  getWindowFrameLabel,
+  WINDOW_FRAME_CHECK_FIRST,
+  WINDOW_FRAME_IDS,
+  WINDOW_FRAME_OPTIONS,
+} from './windowFrames';
+
+test('every car has exactly one door-window value', () => {
+  assert.deepEqual([...WINDOW_FRAME_IDS].sort(), ALL_CARS.map((c) => c.id).sort());
+  const ids = new Set(ALL_CARS.map((c) => c.id));
+  for (const id of WINDOW_FRAME_CHECK_FIRST) assert.ok(ids.has(id), id);
+  assert.equal(getWindowFrame('porsche-911-gt3-rs-992'), 'frameless');
+  assert.equal(getWindowFrame('land-rover-defender-octa-2024'), 'framed');
+  assert.equal(getWindowFrame('mclaren-elva'), 'none');
+});
+
+test('door-window filter counts match the filtered lineup', () => {
+  const counts = countOptions<string>(ALL_CARS, DEFAULT_FILTERS, 'windowFrames', (c) => [getWindowFrameLabel(c.id)]);
+  for (const option of WINDOW_FRAME_OPTIONS) {
+    const filters = { ...DEFAULT_FILTERS, extra: { ...DEFAULT_EXTRA_FILTERS, windowFrames: [option] } };
+    assert.equal(hasActiveFilters(filters), true);
+    const found = filterAndSortCars(ALL_CARS, filters);
+    assert.ok(found.length > 0);
+    assert.equal(found.length, counts.get(option));
+  }
+});
+
+=====================================================================
+STEP 2 - EDITS
+=====================================================================
+HOW THE EDITS WORK: each edit gives the exact text to FIND (it exists once in the file) and the exact text to REPLACE it with. Everything was tested on this project, so use the code as written. The lines "[edit n] ...:" and "[end n]" are only markers and never go into a file. You may apply the edits with a small temporary script that reads these markers from the uploaded prompt file. If a FIND text is not there, make the same change at the equivalent place and report it.
+
+FILE: src/lib/filterExtras.ts
+[edit 1] FIND:
+import { SERIES_BY_ID } from '../data/seriesOrder';
+[edit 1] REPLACE WITH:
+import { SERIES_BY_ID } from '../data/seriesOrder';
+import { getWindowFrameLabel } from '../data/windowFrames';
+[end 1]
+
+[edit 2] FIND:
+  | 'inductions' | 'voltageClasses' | 'headlightTech' | 'countries';
+[edit 2] REPLACE WITH:
+  | 'inductions' | 'voltageClasses' | 'headlightTech' | 'countries' | 'windowFrames';
+[end 2]
+
+[edit 3] FIND:
+  countries: string[];
+[edit 3] REPLACE WITH:
+  countries: string[];
+  windowFrames: string[];
+[end 3]
+
+[edit 4] FIND:
+  countries: [],
+[edit 4] REPLACE WITH:
+  countries: [],
+  windowFrames: [],
+[end 4]
+
+[edit 5] FIND:
+    state.countries.length > 0
+[edit 5] REPLACE WITH:
+    state.countries.length > 0 ||
+    state.windowFrames.length > 0
+[end 5]
+
+[edit 6] FIND:
+  if (skip !== 'countries' && s.countries.length > 0 && !s.countries.includes(getCountry(car))) return false;
+[edit 6] REPLACE WITH:
+  if (skip !== 'countries' && s.countries.length > 0 && !s.countries.includes(getCountry(car))) return false;
+  if (skip !== 'windowFrames' && s.windowFrames.length > 0 && !s.windowFrames.includes(getWindowFrameLabel(car.id))) return false;
+[end 6]
+
+
+FILE: src/components/FilterSidebar.tsx
+[edit 7] FIND:
+import { SERIES_ORDER } from '../data/seriesOrder';
+[edit 7] REPLACE WITH:
+import { SERIES_ORDER } from '../data/seriesOrder';
+import { getWindowFrameLabel, WINDOW_FRAME_OPTIONS } from '../data/windowFrames';
+[end 7]
+
+[edit 8] FIND:
+      countries: countOptions<string>(ALL_CARS, filters, 'countries', (c) => [getCountry(c)]),
+[edit 8] REPLACE WITH:
+      countries: countOptions<string>(ALL_CARS, filters, 'countries', (c) => [getCountry(c)]),
+      windowFrames: countOptions<string>(ALL_CARS, filters, 'windowFrames', (c) => [getWindowFrameLabel(c.id)]),
+[end 8]
+
+[edit 9] FIND:
+            ))}
+          </div>
+        </div>
+      </FilterGroup>
+
+      {/* 9. Year and availability */}
+[edit 9] REPLACE WITH:
+            ))}
+          </div>
+        </div>
+      </FilterGroup>
+
+      {/* Door windows */}
+      <FilterGroup title="Door Windows" activeCount={ex.windowFrames.length}>
+        <ChipList
+          options={WINDOW_FRAME_OPTIONS}
+          selected={ex.windowFrames}
+          counts={counts.windowFrames}
+          onToggle={(v) => toggleExtra('windowFrames', v)}
+        />
+      </FilterGroup>
+
+      {/* 9. Year and availability */}
+[end 9]
+
+
+FILE: src/pages/Lineup.tsx
+[edit 10] FIND:
+    ['countries', 'Country', ex.countries],
+[edit 10] REPLACE WITH:
+    ['countries', 'Country', ex.countries],
+    ['windowFrames', 'Door windows', ex.windowFrames],
+[end 10]
+
+
+FILE: src/pages/CarDetail.tsx
+[edit 11] FIND:
+import { getCarsInSameSeries, getSeriesGroupForCarId } from '../data/seriesOrder';
+[edit 11] REPLACE WITH:
+import { getCarsInSameSeries, getSeriesGroupForCarId } from '../data/seriesOrder';
+import { getWindowFrameLabel } from '../data/windowFrames';
+[end 11]
+
+[edit 12] FIND:
+    { label: 'Seat Layout', value: `${car.seats} (${car.seatCount} seats)` },
+[edit 12] REPLACE WITH:
+    { label: 'Seat Layout', value: `${car.seats} (${car.seatCount} seats)` },
+    { label: 'Door Windows', value: getWindowFrameLabel(car.id) },
+[end 12]
+
+
+FILE: src/components/CompareTable.tsx
+[edit 13] FIND:
+import { getBrandMeta } from '../data/brands';
+[edit 13] REPLACE WITH:
+import { getBrandMeta } from '../data/brands';
+import { getWindowFrameLabel } from '../data/windowFrames';
+[end 13]
+
+[edit 14] FIND:
+      { label: 'Seats', getValue: (c) => c.seats },
+[edit 14] REPLACE WITH:
+      { label: 'Seats', getValue: (c) => c.seats },
+      { label: 'Door Windows', getValue: (c) => getWindowFrameLabel(c.id) },
+[end 14]
+
+
+=====================================================================
+STEP 3 - CHECK IT YOURSELF
+=====================================================================
+Run every test file with: npx tsx --test <file>   (all src/data/*.test.ts and src/lib/*.test.ts), then npx tsc --noEmit, then the production build. Fix anything that fails without weakening a test.
+Expected: 39 tests pass; Frameless 182, With frame 82, No side windows 1 (McLaren Elva), unknown 6.
+In the headless browser, at 1280 px and at 390 px phone width, open /, /#/lineup, a car page, /#/icons, /#/compare and /#/manifest: no console errors, no "NaN", "undefined" or "null" on the page.
+Also: open the "Door Windows" filter, choose "With frame": 82 cars and a removable chip "Door windows: With frame"; "Clear all" removes it.
+A Porsche 911 page says "Frameless", a Land Rover Defender page says "With frame", the Apollo G2J page shows a dash.
+Compare a 911 with a Defender: the Door Windows row differs and stays visible with "Show differences only".
+
+=====================================================================
+FINAL REPORT (short)
+=====================================================================
+Files changed, test counts, build result, click-test results, any FIND text that did not match, and any door-window value you are sure is wrong (list it, do not change it silently). Do not paste whole files.
+
+=====================================================================
+FOR THE OWNER - CHECK THESE FIRST (AI Studio: nothing to do here)
+=====================================================================
+All 271 values come from general knowledge, not from a source. These are the least certain ones:
+
+  Porsche Macan 4 Electric: Frameless
+  McLaren P1: Frameless
+  McLaren Senna: With frame
+  McLaren Speedtail: Frameless
+  McLaren W1: Frameless
+  McLaren Sabre: With frame
+  Koenigsegg Gemera: Frameless
+  Mercedes-Benz SLS AMG (C197): With frame
+  Mercedes-AMG ONE: With frame
+  Mercedes-AMG EQE 53 4MATIC+: Frameless
+  Ferrari Enzo Ferrari: Frameless
+  Ferrari LaFerrari: Frameless
+  Ferrari Purosangue: Frameless
+  Ferrari Daytona SP3: Frameless
+  Ferrari F80: Frameless
+  BYD Seal: Frameless
+  BYD Yangwang U9: Frameless
+  BYD Seal 06: With frame
+  BYD Sealion 7: With frame
+  BYD Yangwang U9 Xtreme: Frameless
+  Lamborghini Sesto Elemento 2011: Frameless
+  Lamborghini Veneno 2013: Frameless
+  Bugatti Bolide 2024: With frame
+  Aston Martin Vulcan 2015: With frame
+  Aston Martin Valkyrie 2021: With frame
+  Aston Martin Valkyrie LMH: With frame
+  Aston Martin Valhalla 2025: Frameless
+  Gumpert Apollo 2005: With frame
+  Gumpert Apollo Sport 2007: With frame
+  Gumpert Apollo Race 2007: With frame
+  Gumpert Apollo Hybrid 2008: With frame
+  Gumpert Apollo Speed 2009: With frame
+  Gumpert Apollo S 2009: With frame
+  Gumpert Tornante 2011: With frame
+  Gumpert Apollo Enraged 2012: With frame
+  Gumpert Apollo R 2012: With frame
+  Gumpert Explosion 2014: Unknown
+  Apollo N 2016: With frame
+  Apollo Arrow 2016: Unknown
+  Apollo Intensa Emozione 2019: With frame
+  Apollo Project EVO 2021: Unknown
+  Apollo EVision S 2021: Unknown
+  Apollo G2J 2022: Unknown
+  Apollo EVO 2026: Unknown

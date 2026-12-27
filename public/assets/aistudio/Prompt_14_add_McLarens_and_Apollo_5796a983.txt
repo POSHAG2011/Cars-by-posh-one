@@ -1,0 +1,889 @@
+PROMPT 14 - ADD 12 McLARENS AND APOLLO AS THE 14TH BRAND (17 CARS)
+Project: "Posh Garage" (Cars by Posh).
+Do the ENTIRE task below in this ONE reply. Do not stop to ask permission, do not split it into batches, do not say "continue". These are SURGICAL EDITS: change only what is named here. No redesign, no new packages, no whole-file rewrites, no picture link changed by hand. The word "order" in this prompt only means the arrangement of cars or pictures on the page.
+
+SEQUENCE: send after Prompt 13. This prompt already contains everything from the old Prompt 12 (the McLarens), so Prompt 12 is not needed.
+Result: McLaren 29 cars, Apollo 17 cars, 271 cars in total, 14 brands. The new cars show the dark placeholder until Prompt 16 brings their pictures. Do not touch existing cars.
+
+=====================================================================
+STEP 1 - THE 12 McLAREN LINES
+=====================================================================
+File src/data/rosters/mclaren.ts: change "McLaren: 17 cars." to "McLaren: 29 cars." and add these 12 lines directly before the closing backtick, exactly as written (each is one single line, 23 fields):
+
+12c-spider|McLaren 12C Spider;12C Spider;12C;Spider|2012|2012 – 2014|Open-top carbon-MonoCell Super Series with a 17-second folding hardtop|Super Series|Convertible|2|Petrol|Twin-Turbo V8 (M838T);8;Twin-Turbo;3799|-|616;600;7500;3000-7000;8500;|3.1;329;1474|RWD;Mid-engine rear-wheel drive|A;DCT;7;7-speed SSG dual-clutch;N|N;;;Brake Steer torque vectoring instead of a mechanical LSD|615;Estimated;11.7;;|N;Retractable carbon hardtop;N|0.33;Airbrake rear wing;Active airbrake wing;Carbon MonoCell with active ride|235/35 ZR19;305/30 ZR20;Pirelli P Zero Corsa;Summer high-performance;1.05;Estimated|Eye-socket aero-duct headlights;Headlamp sits inside a swept eye-socket duct channeling air to the radiators;Bi-xenon projector~LED DRL;LED strip in the duct;Eye-socket airflow duct~Bi-xenon projector~LED DRL;The Spider keeps the lamp design of the coupe.|265000;Approx US price at launch;E|-
+650s-spider|McLaren 650S Spider;650S Spider;650S;Spider|2014|2014 – 2017|Open-top 650S with the P1-inspired nose and a folding hardtop|Super Series|Convertible|2|Petrol|Twin-Turbo V8 (M838T);8;Twin-Turbo;3799|-|641;678;7250;6000;8500;|3.0;329;1341|RWD;Mid-engine rear-wheel drive|A;DCT;7;7-speed SSG dual-clutch;N|N;;;Brake Steer torque vectoring|620;Estimated;11.6;;|N;Retractable carbon hardtop;N|;Airbrake rear wing and Proactive Chassis Control;Active airbrake wing;Carbon MonoCell|235/35 ZR19;305/30 ZR20;Pirelli P Zero Corsa;Summer high-performance;1.1;Estimated|P1-style eye-socket LED headlights;Sharper headlamp ducts borrowed from the P1;LED;LED DRL signature;LED projectors~P1-inspired duct shape~LED DRL;The Spider keeps the lamp design of the coupe.|280000;Approx US price at launch;E|-
+675lt-spider|McLaren 675LT Spider;675LT Spider;675LT;LT Spider|2016|2016 – 2017|Longtail lightweight special with a folding hardtop|Super Series|Convertible|2|Petrol|Twin-Turbo V8 (M838T);8;Twin-Turbo;3799|-|666;700;7100;5500-6500;8500;|2.9;326;1270|RWD;Mid-engine rear-wheel drive|A;DCT;7;7-speed SSG dual-clutch;N|N;;;Brake Steer torque vectoring|600;Estimated;11.9;;|N;Retractable carbon hardtop;N|;Longer front splitter and larger active rear wing;Active rear wing;Longtail body with extra downforce|235/35 ZR19;305/30 ZR20;Pirelli P Zero Trofeo R;Semi-slick road-legal;1.2;Estimated|LED headlights in eye-socket ducts;Aggressive ducts feed the front brakes;LED;LED DRL signature;LED projectors~Eye-socket duct~Extended front splitter;The Spider keeps the lamp design of the coupe.|365000;Approx US price at launch;E|-
+540c|McLaren 540C;540C;540C;540C|2015|2015 – 2017|Entry-level Sports Series with a detuned 540 PS V8|Sports Series|Coupe|2|Petrol|Twin-Turbo V8 (M838TE);8;Twin-Turbo;3799|-|533;540;7500;5000-6500;8500;|3.5;320;1311|RWD;Mid-engine rear-wheel drive|A;DCT;7;7-speed SSG dual-clutch;N|N;;;Brake Steer torque vectoring|600;Estimated;11.5;;|N;Fixed roof with optional glass panel;Y|0.35;Passive aero with lightweight carbon tub;;Dihedral doors and monocage carbon tub|225/40 ZR19;285/35 ZR20;Pirelli P Zero;Summer high-performance;1.0;Estimated|LED headlights in eye-socket ducts;Narrow ducts with slim LED lamps;LED;LED DRL in the duct edge;LED projectors~Eye-socket duct~Short overhang nose;The 540C shares its lamp design with the 570S.|165000;Approx US price at launch;E|-
+570gt|McLaren 570GT;570GT;570S;GT|2016|2016 – 2021|Touring-biased 570S with a glass rear hatch and extra luggage space|Sports Series|Coupe|2|Petrol|Twin-Turbo V8 (M838TE);8;Twin-Turbo;3799|-|562;600;7500;5000-6500;8500;|3.4;328;1350|RWD;Mid-engine rear-wheel drive|A;DCT;7;7-speed SSG dual-clutch;N|N;;;Brake Steer torque vectoring|600;Estimated;11.5;;|N;Fixed roof with optional glass panel;Y|0.35;Passive aero with lightweight carbon tub;;Dihedral doors and monocage carbon tub|225/40 ZR19;285/35 ZR20;Pirelli P Zero;Summer high-performance;1.0;Estimated|LED headlights in eye-socket ducts;Narrow ducts with slim LED lamps;LED;LED DRL in the duct edge;LED projectors~Eye-socket duct~Short overhang nose;The 570GT shares its lamp design with the 570S.|199000;Approx US price at launch;E|-
+570s-spider|McLaren 570S Spider;570S Spider;570S;Spider|2017|2017 – 2021|Open-top 570S with a 15-second folding hardtop|Sports Series|Convertible|2|Petrol|Twin-Turbo V8 (M838TE);8;Twin-Turbo;3799|-|562;600;7500;5000-6500;8500;|3.2;328;1359|RWD;Mid-engine rear-wheel drive|A;DCT;7;7-speed SSG dual-clutch;N|N;;;Brake Steer torque vectoring|600;Estimated;11.5;;|N;Retractable carbon hardtop;N|0.35;Passive aero with lightweight carbon tub;;Dihedral doors and monocage carbon tub|225/40 ZR19;285/35 ZR20;Pirelli P Zero;Summer high-performance;1.0;Estimated|LED headlights in eye-socket ducts;Narrow ducts with slim LED lamps;LED;LED DRL in the duct edge;LED projectors~Eye-socket duct~Short overhang nose;The Spider keeps the lamp design of the coupe.|210000;Approx US price at launch;E|-
+600lt-spider|McLaren 600LT Spider;600LT Spider;600LT;LT Spider|2019|2019 – 2020|Longtail Sports Series with top-exit exhausts and a folding hardtop|Sports Series|Convertible|2|Petrol|Twin-Turbo V8 (M838TE);8;Twin-Turbo;3799|-|592;620;7500;5500-6500;8500;|2.9;324;1297|RWD;Mid-engine rear-wheel drive|A;DCT;7;7-speed SSG dual-clutch;N|N;;;Brake Steer torque vectoring|550;Estimated;11.9;;|N;Retractable carbon hardtop;N|;Longer splitter and fixed rear wing;Fixed rear wing;Top-exit exhaust and carbon aero|225/35 ZR19;285/30 ZR20;Pirelli P Zero Trofeo R;Semi-slick road-legal;1.25;Estimated|LED headlights in eye-socket ducts;Narrow duct with extended front splitter;LED;LED DRL;LED projectors~Eye-socket duct~Longtail splitter;The Spider keeps the lamp design of the coupe.|256500;Approx US price at launch;E|-
+720s-spider|McLaren 720S Spider;720S Spider;720S;Spider|2019|2019 – 2023|Open-top 720S with a one-piece folding hardtop|Super Series|Convertible|2|Petrol|Twin-Turbo V8 (M840T);8;Twin-Turbo;3994|-|710;770;7500;5500;8250;|2.9;341;1468|RWD;Mid-engine rear-wheel drive|A;DCT;7;7-speed SSG dual-clutch;N|N;;;Brake Steer torque vectoring|600;Estimated;12.2;;|N;Retractable carbon hardtop;N|0.33;Active rear wing and Proactive Chassis Control II;Active rear wing;Double-skin doors channel air through the body|245/35 ZR19;305/30 ZR20;Pirelli P Zero Corsa;Summer high-performance;1.2;Estimated|Eye-socket LED headlights;Deep set double-skin ducts around the lamps;LED;LED DRL integrated into the duct rim;Double-skin duct~LED projector~LED DRL rim;The Spider keeps the lamp design of the coupe.|315000;Approx US price at launch;E|-
+765lt-spider|McLaren 765LT Spider;765LT Spider;765LT;LT Spider|2021|2021 – 2022|Open-top 765 PS longtail Super Series|Super Series|Convertible|2|Petrol|Twin-Turbo V8 (M840T);8;Twin-Turbo;3994|-|755;800;7500;5500;8250;|2.8;330;1278|RWD;Mid-engine rear-wheel drive|A;DCT;7;7-speed SSG dual-clutch;N|N;;;Brake Steer torque vectoring|550;Estimated;12.5;;|N;Retractable carbon hardtop;N|;Longer splitter and active rear wing;Active rear wing;Carbon bonnet and wing|245/35 ZR19;305/30 ZR20;Pirelli P Zero Trofeo R;Semi-slick road-legal;1.3;Estimated|Eye-socket LED headlights;Aggressive duct and extended splitter;LED;LED DRL;LED projectors~Eye-socket duct~Extended front splitter;The Spider keeps the lamp design of the coupe.|382500;Approx US price at launch;E|-
+gts|McLaren GTS;GTS;GTS;GTS|2024|2024 – present|Lighter, more powerful successor to the McLaren GT|GT|Coupe|2|Petrol|Twin-Turbo V8 (M840TE);8;Twin-Turbo;3994|-|626;630;7500;5500-6500;8250;|3.2;326;1525|RWD;Mid-engine rear-wheel drive|A;DCT;7;7-speed SSG dual-clutch;N|N;;;Brake Steer torque vectoring|600;Estimated;11.5;;|P;Electrochromic glass roof (standard);N|;Passive aero for refinement;;Rear luggage space and electrochromic roof|225/40 ZR20;295/35 ZR20;Pirelli P Zero;Summer GT;1.0;Estimated|Eye-socket LED headlights;Softer ducts with grand-touring proportions;LED;LED DRL;LED projectors~Softer eye-socket~Grand tourer proportions;The GTS carries over the lamp design of the GT.|219400;US MSRP for the 2025 model year;V|-
+artura-spider|McLaren Artura Spider;Artura Spider;Artura;Spider|2024|2024 – present|Open-top plug-in hybrid V6 Artura with an 11-second folding hardtop|Hybrid|Convertible|2|PHEV|Twin-Turbo V6 (M630);6;Twin-Turbo;2993|1 axial-flux motor (70 kW) with lithium-ion pack;Lithium-ion;315V;7.4;7.4;315|690;720;7500;2250-7000;8500;Combined system output|3.0;330;1560|RWD;Mid-engine rear-wheel drive|A;DCT;8;8-speed dual-clutch with electric reverse;N|Y;Electronic LSD;Rear;E-diff electronically controlled rear differential|650;Estimated;4.8;;33|N;Retractable carbon hardtop;N|;Active rear wing and underbody;Active rear wing;New McLaren Carbon Lightweight Architecture|235/35 ZR19;295/35 ZR20;Pirelli P Zero;Summer high-performance;1.2;Estimated|Eye-socket LED headlights;Slim ducts with thin LED matrix lamps;LED~Matrix;Thin LED DRL;Slim LED units~Duct-fed brakes~Electronically adaptive beam;The Spider keeps the lamp design of the coupe.|273800;US MSRP for the 2025 model year;V|-
+sabre|McLaren Sabre;Sabre;Sabre;MSO|2021|2021 (15 built, US only)|US-only MSO hypercar: 15 built, twin-turbo V8 without hybrid help|Ultimate|Hypercar|2|Petrol|Twin-Turbo V8 (M840TR);8;Twin-Turbo;3994|-|824;800;7250;5500-6700;8000;|-;351;-|RWD;Mid-engine rear-wheel drive|A;DCT;7;7-speed dual-clutch;N|N;;;Brake Steer and active aero stability|0;Estimated;;;|N;Fixed carbon roof - no sunroof;N|;Bespoke MSO bodywork with a large fixed rear wing;;Figures not published by McLaren|245/35 ZR19;315/30 ZR20;Pirelli P Zero Trofeo R;Semi-slick road-legal;1.5;Estimated|Slim LED headlights;Narrow lamps set into bespoke MSO bodywork;LED;Not published;Bespoke MSO nose~Slim LED units;Built by McLaren Special Operations for the US market only.|3500000;Not published by McLaren, estimate only;E|-
+
+=====================================================================
+STEP 2 - THE APOLLO BRAND: TWO NEW FILES
+=====================================================================
+Apollo Automobil was founded as Gumpert, so the Gumpert cars belong to this brand. The badge on each card says what the car is: Road Car, Track Only, Limited Run, Concept, Prototype or One-Off Race Car. Missing figures stay missing: 0 or "-" means "not published" and shows as a dash. Do not fill gaps with guesses.
+
+Create src/data/apollo.ts:
+
+import type { Car } from '../types/car';
+import { mergeRoster } from './rosterParser';
+import { APOLLO_ROSTER } from './rosters/apollo';
+
+export const apolloCars: Car[] = mergeRoster('apollo', [], APOLLO_ROSTER);
+
+Create src/data/rosters/apollo.ts:
+
+// Apollo (founded as Gumpert): 17 cars. One car per line. Format documented in src/data/rosterParser.ts
+// A 0 for hp, torque, range or price means "not published": the site shows a dash for it.
+export const APOLLO_ROSTER = `
+gumpert-apollo|Gumpert Apollo 2005;Gumpert Apollo;Apollo;Apollo|2005|2005 – 2012|Road-legal race car from Altenburg with a twin-turbo Audi V8|Road Car|Coupe|2|Petrol|Twin-Turbo V8 (Audi-derived);8;Twin-Turbo;4163|-|641;850;6000;4000;;|3.1;360;1200|RWD;Mid-engine rear-wheel drive|M;Single-Clutch Automated Manual;6;6-speed sequential manual;N|Y;Torsen limited-slip differential;Rear;|816;Estimated;14.7;;|N;Fixed roof with gullwing doors - no sunroof;N|0.39;Gumpert claimed enough downforce to drive upside down in a tunnel;;Tubular chrome-molybdenum frame with carbon safety cell|255/35 ZR19;345/35 ZR19;Not published;Summer high-performance;;|Compact swept headlamp units;Small lamps set into the front wings beside the cooling intakes;Not published;Not published;Compact lamp units~Race-car front end;Form follows cooling and downforce on the Gumpert front end.|238000;Converted from EUR 198,000 before tax;E|-
+gumpert-apollo-sport-2007|Gumpert Apollo Sport 2007;Gumpert Apollo Sport;Apollo;Sport|2007|2007 – 2012|700 PS Apollo with the big racing wing and extended aero package|Road Car|Coupe|2|Petrol|Twin-Turbo V8 (Audi-derived);8;Twin-Turbo;4163|-|690;875;6500;4000;7200;|3.0;360;1200|RWD;Mid-engine rear-wheel drive|M;Single-Clutch Automated Manual;6;6-speed sequential manual;N|Y;Torsen limited-slip differential;Rear;|0;Estimated;;;|N;Fixed roof with gullwing doors - no sunroof;N|;Extended aero package with racing rear wing;;Nurburgring lap of 7:11.57 (Sport Auto, 2009)|255/35 ZR19;345/35 ZR19;Not published;Summer high-performance;;|Compact swept headlamp units;Small lamps set into the front wings beside the cooling intakes;Not published;Not published;Compact lamp units~Race-car front end;Form follows cooling and downforce on the Gumpert front end.|315000;Converted from about EUR 240,000;E|-
+gumpert-apollo-race-2007|Gumpert Apollo Race 2007;Gumpert Apollo Race;Apollo;Race|2007|2007 – 2012|Track-only 800 PS version of the Gumpert Apollo|Track Only|Coupe|2|Petrol|Twin-Turbo V8 (Audi-derived);8;Twin-Turbo;4163|-|789;900;;;;|-;-;1100|RWD;Mid-engine rear-wheel drive|M;Single-Clutch Automated Manual;6;6-speed sequential manual;N|Y;Torsen limited-slip differential;Rear;|0;Estimated;;;|N;Fixed roof with gullwing doors - no sunroof;N|;Race aero package;;Track-only version|;;Not published;Not published;;|Compact swept headlamp units;Small lamps set into the front wings beside the cooling intakes;Not published;Not published;Compact lamp units~Race-car front end;Form follows cooling and downforce on the Gumpert front end.|0;Price not published;E|-
+gumpert-apollo-hybrid-2008|Gumpert Apollo Hybrid 2008;Gumpert Apollo Hybrid;Apollo;Hybrid|2008|2008 (one race car)|One-off hybrid racer from the 2008 Nurburgring 24 Hours|One-Off Race Car|Coupe|2|PHEV|Twin-Turbo V8;8;Twin-Turbo;3300|1 electric motor (100 kW);Lithium-ion (GAIA);Race pack, about 190 kg;9;;0|621;0;;;;Combined output as announced, other sources quote about 512 hp|-;-;-|RWD;Mid-engine rear-wheel drive|M;Single-Clutch Automated Manual;6;6-speed sequential manual;N|Y;Torsen limited-slip differential;Rear;|0;Estimated;;;|N;Fixed roof with gullwing doors - no sunroof;N|;Race aero package;;Driven by Heinz-Harald Frentzen and Dirk Muller|;;Not published;Not published;;|Compact swept headlamp units;Small lamps set into the front wings beside the cooling intakes;Not published;Not published;Compact lamp units~Race-car front end;Form follows cooling and downforce on the Gumpert front end.|0;Never sold;E|-
+gumpert-apollo-speed-2009|Gumpert Apollo Speed 2009;Gumpert Apollo Speed;Apollo;Speed|2009|2009 – 2012|Low-drag Apollo without the big rear wing, built for top speed|Road Car|Coupe|2|Petrol|Twin-Turbo V8 (Audi-derived);8;Twin-Turbo;4163|-|690;875;6500;4000;7200;Offered with 650, 700 or 800 PS|3.0;360;1300|RWD;Mid-engine rear-wheel drive|M;Single-Clutch Automated Manual;6;6-speed sequential manual;N|Y;Torsen limited-slip differential;Rear;|0;Estimated;;;|N;Fixed roof with gullwing doors - no sunroof;N|;Low-drag body with covered wheels and a small adjustable spoiler;Small adjustable rear spoiler;Shown at the 2009 Geneva Motor Show|255/35 ZR19;345/35 ZR19;Not published;Summer high-performance;;|Compact swept headlamp units;Small lamps set into the front wings beside the cooling intakes;Not published;Not published;Compact lamp units~Race-car front end;Form follows cooling and downforce on the Gumpert front end.|505000;Converted from EUR 400,000;E|-
+gumpert-apollo-s-2009|Gumpert Apollo S 2009;Gumpert Apollo S;Apollo;S|2009|2009 – 2013|750 PS evolution of the Apollo Sport|Road Car|Coupe|2|Petrol|Twin-Turbo V8 (Audi-derived);8;Twin-Turbo;4163|-|740;900;6000;4000;;|3.0;360;1200|RWD;Mid-engine rear-wheel drive|M;Single-Clutch Automated Manual;6;6-speed sequential manual;N|Y;Torsen limited-slip differential;Rear;|0;Estimated;;;|N;Fixed roof with gullwing doors - no sunroof;N|;Racing rear wing and full underbody aero;;|255/35 ZR19;345/35 ZR19;Not published;Summer high-performance;;|Compact swept headlamp units;Small lamps set into the front wings beside the cooling intakes;Not published;Not published;Compact lamp units~Race-car front end;Form follows cooling and downforce on the Gumpert front end.|0;Price not published;E|-
+gumpert-tornante-2011|Gumpert Tornante 2011;Gumpert Tornante;Tornante;Concept|2011|2011 (show car, never produced)|Softer grand-touring Gumpert designed by Touring Superleggera|Concept|Coupe|2|Petrol|Twin-Turbo V8 (Audi-derived);8;Twin-Turbo;4163|-|690;0;;;;|-;-;1350|RWD;Mid-engine rear-wheel drive|A;Single-Clutch Automated Manual;6;6-speed sequential with paddle shift;N|?;;;|0;Estimated;;;|N;Fixed roof with gullwing doors - no sunroof;N|;Not published;;Weight announced as about 1,300 to 1,400 kg|;;Not published;Not published;;|Details not published;Not published;Not published;Not published;Not published;Designed by Touring Superleggera for the 2011 Geneva Motor Show.|0;Price not published;E|-
+gumpert-apollo-enraged-2012|Gumpert Apollo Enraged 2012;Gumpert Apollo Enraged;Apollo;Enraged|2012|2012 (3 built)|Three-car special edition: the most powerful road-legal Gumpert|Limited Run|Coupe|2|Petrol|Twin-Turbo V8 (Audi-derived);8;Twin-Turbo;4163|-|769;920;6000;4000;;|3.0;360;1175|RWD;Mid-engine rear-wheel drive|A;Single-Clutch Automated Manual;6;6-speed sequential with paddle shift;N|Y;Torsen limited-slip differential;Rear;|0;Estimated;;;|N;Fixed roof with gullwing doors - no sunroof;N|;Racing rear wing and front splitter;;Some sources quote 330 km/h|255/35 ZR19;345/35 ZR19;Not published;Summer high-performance;;|Compact swept headlamp units;Small lamps set into the front wings beside the cooling intakes;Not published;Not published;Compact lamp units~Race-car front end;Form follows cooling and downforce on the Gumpert front end.|0;Price not published;E|-
+gumpert-apollo-r-2012|Gumpert Apollo R 2012;Gumpert Apollo R;Apollo;R|2012|2012|860 PS race car: the lightest and most powerful Gumpert|Track Only|Coupe|2|Petrol|Twin-Turbo V8 (Audi-derived);8;Twin-Turbo;4163|-|848;0;;;;|-;-;1100|RWD;Mid-engine rear-wheel drive|A;Single-Clutch Automated Manual;6;6-speed sequential with paddle shift;N|Y;Torsen limited-slip differential;Rear;|0;Estimated;;;|N;Fixed roof with gullwing doors - no sunroof;N|;Full race aero with large rear wing;;Not road legal, weight is dry weight|;;Not published;Not published;;|Compact swept headlamp units;Small lamps set into the front wings beside the cooling intakes;Not published;Not published;Compact lamp units~Race-car front end;Form follows cooling and downforce on the Gumpert front end.|0;Price not published;E|-
+gumpert-explosion-2014|Gumpert Explosion 2014;Gumpert Explosion;Explosion;Explosion|2014|2014 (show car)|Front-engine all-wheel-drive two-seater from the reborn Gumpert|Concept|Coupe|2|Petrol|Turbocharged Inline-4 (Audi-derived);4;Turbocharged;1984|-|414;520;6450;4550;;|3.0;-;-|AWD;Front-engine all-wheel drive|M;Manual;6;6-speed manual;Y|?;;;|0;Estimated;;;|N;Fixed roof - no sunroof;N|;Not published;;Paddle-shift gearbox was also offered|;;Not published;Not published;;|Details not published;Not published;Not published;Not published;Not published;Shown at the 2014 Geneva Motor Show.|144000;Converted from EUR 105,000 before tax;E|-
+n-2016|Apollo N 2016;Apollo N;Apollo;N|2016|2016|Updated Gumpert Apollo sold under the new Apollo company name|Road Car|Coupe|2|Petrol|Twin-Turbo V8 (Audi-derived);8;Twin-Turbo;4163|-|690;880;;;;|3.0;360;1200|RWD;Mid-engine rear-wheel drive|A;Single-Clutch Automated Manual;7;7-speed sequential with paddle shift;N|Y;Torsen limited-slip differential;Rear;|0;Estimated;;;|N;Fixed roof with gullwing doors - no sunroof;N|;Racing rear wing and full underbody aero;;N stands for Nurburgring|255/35 ZR19;345/35 ZR19;Not published;Summer high-performance;;|Compact swept headlamp units;Small lamps set into the front wings beside the cooling intakes;Not published;Not published;Compact lamp units~Race-car front end;Form follows cooling and downforce on the Gumpert front end.|0;Price not published;E|-
+arrow-2016|Apollo Arrow 2016;Apollo Arrow;Arrow;Concept|2016|2016 (1 built)|1,000 PS concept that announced the new Apollo|Concept|Hypercar|2|Petrol|Twin-Turbo V8 (Audi-derived);8;Twin-Turbo;3993|-|986;1000;6750;3650;;|2.9;360;1300|RWD;Mid-engine rear-wheel drive|A;Single-Clutch Automated Manual;7;7-speed sequential with paddle shift;N|Y;Torsen limited-slip differential;Rear;|0;Estimated;;;|N;Fixed roof with gullwing doors - no sunroof;N|;Not published;;Shown at the 2016 Geneva Motor Show|;;Not published;Not published;;|Details not published;Not published;Not published;Not published;Not published;The Arrow introduced the sharp new Apollo face.|0;Never sold;E|-
+intensa-emozione-2019|Apollo Intensa Emozione 2019;Apollo Intensa Emozione;Intensa Emozione;IE|2019|From 2019 (10 built)|Naturally aspirated V12 hypercar limited to ten cars|Limited Run|Hypercar|2|Petrol|Naturally Aspirated V12 (Ferrari-derived);12;Naturally Aspirated;6262|-|769;760;8500;6000;9000;|2.7;335;1250|RWD;Mid-engine rear-wheel drive|A;Single-Clutch Automated Manual;6;6-speed sequential with paddle shift;N|Y;Limited-slip differential by Pankl;Rear;|0;Estimated;;;|N;Fixed roof with gullwing doors - no sunroof;N|;1,350 kg at 300 km/h;;Carbon monocoque, first shown in October 2017|265/35 R20;325/30 R21;Michelin Pilot Sport Cup 2;Semi-slick road-legal;;|Details not published;Not published;Not published;Not published;Not published;The headlamps follow the layered, wing-like nose.|2670000;Approx US price;E|-
+project-evo-2021|Apollo Project EVO 2021;Apollo Project EVO;EVO;Concept|2021|2021 (prototype)|Prototype that previewed the successor to the Intensa Emozione|Concept|Hypercar|2|Petrol|Naturally Aspirated V12 (Ferrari-derived);12;Naturally Aspirated;6262|-|769;760;9000;6750;;|-;-;1200|RWD;Mid-engine rear-wheel drive|A;Single-Clutch Automated Manual;6;6-speed sequential with paddle shift;N|?;;;|0;Estimated;;;|N;Fixed carbon roof - no sunroof;N|;Not published;;Shown at the 2021 China International Import Expo|;;Not published;Not published;;|Star-shaped daytime running lights;Not published;Not published;Star-shaped light signature;Star-shaped front lights;The star shape became the new face of Apollo.|0;Prototype, never sold;E|-
+evision-s-2021|Apollo EVision S 2021;Apollo EVision S;EVision S;Concept|2021|2021 (concept)|Four-seat electric luxury sedan concept|Concept|Sedan|4|Electric|-|-|0;0;;;;|-;-;-|Not published;|A;EV Direct-Drive;;Not published;N|?;;;|0;Estimated;;;|N;Not published;N|;Not published;;No technical figures were ever published|;;Not published;Not published;;|Details not published;Not published;Not published;Not published;Not published;Shown at the 2021 China International Import Expo.|0;Never sold;E|-
+g2j-2022|Apollo G2J 2022;Apollo G2J;G2J;Prototype|2022|2022 (prototype)|Electric sports car prototype with a carbon-fibre chassis|Prototype|Coupe|2|Electric|-|-|0;0;;;;|-;-;-|Not published;|A;EV Direct-Drive;;Not published;N|?;;;|0;Estimated;;;|N;Not published;N|;Not published;;No technical figures were ever published|;;Not published;Not published;;|Details not published;Not published;Not published;Not published;Not published;Engineering prototype for future electric Apollo cars.|0;Never sold;E|-
+evo-2026|Apollo EVO 2026;Apollo EVO;EVO;EVO|2026|2026 – present (10 planned)|Track-only V12 hypercar limited to ten cars|Track Only|Hypercar|2|Petrol|Naturally Aspirated V12 (Ferrari-derived);12;Naturally Aspirated;6262|-|800;765;;;;|2.7;335;1300|RWD;Mid-engine rear-wheel drive|A;Single-Clutch Automated Manual;6;6-speed sequential with paddle shift;N|?;;;|0;Estimated;;;|N;Fixed carbon roof - no sunroof;N|;1,350 kg from the rear wing;Active rear wing;Carbon monocoque weighs 165 kg|;;Michelin Pilot Sport Cup 2;Semi-slick;;|Star-shaped daytime running lights;Not published;Not published;Star-shaped light signature;Star-shaped front lights;Production version of the Project EVO face.|3300000;Converted from about EUR 3 million;E|-
+`;
+
+=====================================================================
+STEP 3 - REGISTER THE CARS AND SHOW "NOT PUBLISHED" CORRECTLY
+=====================================================================
+HOW THE EDITS WORK: each edit gives the exact text to FIND (it exists once in the file) and the exact text to REPLACE it with. Everything was tested on this project, so use the code as written. The lines "[edit n] ...:" and "[end n]" are only markers and never go into a file. You may apply the edits with a small temporary script that reads these markers from the uploaded prompt file. If a FIND text is not there, make the same change at the equivalent place and report it.
+What they do: register the 29 cars everywhere (brand, model lines, car types, country, picture names, five-view list); show a dash for unpublished horsepower, torque, range and price; keep such cars visible until a slider is moved, and sort them last; say "Not published" instead of "open differential" when the maker never said.
+
+FILE: src/types/car.ts
+[edit 1] FIND:
+  | 'land-rover';
+[edit 1] REPLACE WITH:
+  | 'land-rover'
+  | 'apollo';
+[end 1]
+
+[edit 2] FIND:
+export type DriveType = 'RWD' | 'FWD' | 'AWD' | '4WD';
+[edit 2] REPLACE WITH:
+export type DriveType = 'RWD' | 'FWD' | 'AWD' | '4WD' | 'Not published';
+[end 2]
+
+[edit 3] FIND:
+    hasLSD: boolean;
+[edit 3] REPLACE WITH:
+    hasLSD: boolean;
+    unpublished?: boolean;            // true = the maker never said; shown as 'Not published'
+[end 3]
+
+
+FILE: src/data/rosterParser.ts
+[edit 4] FIND:
+const DRIVES: DriveType[] = ['RWD', 'FWD', 'AWD', '4WD'];
+[edit 4] REPLACE WITH:
+const DRIVES: DriveType[] = ['RWD', 'FWD', 'AWD', '4WD', 'Not published'];
+[end 4]
+
+[edit 5] FIND:
+      hasLSD: lsdYN === 'Y',
+[edit 5] REPLACE WITH:
+      hasLSD: lsdYN === 'Y',
+      ...(lsdYN === '?' ? { unpublished: true } : {}),
+[end 5]
+
+
+FILE: src/data/brands.ts
+[edit 6] FIND:
+  },
+];
+[edit 6] REPLACE WITH:
+  },
+  {
+    id: 'apollo',
+    name: 'Apollo',
+    shortName: 'Apollo',
+    country: 'Germany',
+    tagline: 'Gumpert-born twin-turbo V8 road racers, naturally aspirated V12 hypercars, and electric concepts.',
+    kicker: 'APOLLO · 2005 — PRESENT',
+    folder: 'apollo',
+  },
+];
+[end 6]
+
+
+FILE: src/data/index.ts
+[edit 7] FIND:
+import type { Car, IconFamily } from '../types/car';
+[edit 7] REPLACE WITH:
+import type { Car, IconFamily } from '../types/car';
+import { apolloCars } from './apollo';
+[end 7]
+
+[edit 8] FIND:
+  ...landRoverCars,
+[edit 8] REPLACE WITH:
+  ...landRoverCars,
+  ...apolloCars,
+[end 8]
+
+
+FILE: src/data/seriesOrder.ts
+[edit 9] FIND:
+        'mclaren-elva',
+[edit 9] REPLACE WITH:
+        'mclaren-elva',
+        'mclaren-sabre',
+[end 9]
+
+[edit 10] FIND:
+        'mclaren-mp4-12c',
+        'mclaren-650s',
+        'mclaren-675lt',
+        'mclaren-720s',
+        'mclaren-765lt',
+[edit 10] REPLACE WITH:
+        'mclaren-mp4-12c',
+        'mclaren-12c-spider',
+        'mclaren-650s',
+        'mclaren-650s-spider',
+        'mclaren-675lt',
+        'mclaren-675lt-spider',
+        'mclaren-720s',
+        'mclaren-720s-spider',
+        'mclaren-765lt',
+        'mclaren-765lt-spider',
+[end 10]
+
+[edit 11] FIND:
+      ids: ['mclaren-570s', 'mclaren-600lt', 'mclaren-620r'],
+[edit 11] REPLACE WITH:
+      ids: [
+        'mclaren-540c',
+        'mclaren-570s',
+        'mclaren-570gt',
+        'mclaren-570s-spider',
+        'mclaren-600lt',
+        'mclaren-600lt-spider',
+        'mclaren-620r',
+      ],
+[end 11]
+
+[edit 12] FIND:
+      ids: ['mclaren-gt', 'mclaren-artura'],
+[edit 12] REPLACE WITH:
+      ids: ['mclaren-gt', 'mclaren-artura', 'mclaren-gts', 'mclaren-artura-spider'],
+[end 12]
+
+[edit 13] FIND:
+  ],
+};
+[edit 13] REPLACE WITH:
+  ],
+  apollo: [
+    {
+      series: 'Gumpert Apollo',
+      ids: [
+        'apollo-gumpert-apollo',
+        'apollo-gumpert-apollo-sport-2007',
+        'apollo-gumpert-apollo-race-2007',
+        'apollo-gumpert-apollo-hybrid-2008',
+        'apollo-gumpert-apollo-speed-2009',
+        'apollo-gumpert-apollo-s-2009',
+        'apollo-gumpert-apollo-enraged-2012',
+        'apollo-gumpert-apollo-r-2012',
+        'apollo-n-2016',
+      ],
+    },
+    {
+      series: 'Gumpert Specials',
+      ids: [
+        'apollo-gumpert-tornante-2011',
+        'apollo-gumpert-explosion-2014',
+      ],
+    },
+    {
+      series: 'Hypercars',
+      ids: [
+        'apollo-arrow-2016',
+        'apollo-intensa-emozione-2019',
+        'apollo-project-evo-2021',
+        'apollo-evo-2026',
+      ],
+    },
+    {
+      series: 'Electric Concepts',
+      ids: [
+        'apollo-evision-s-2021',
+        'apollo-g2j-2022',
+      ],
+    },
+  ],
+};
+[end 13]
+
+
+FILE: src/data/segments.ts
+[edit 14] FIND:
+    'mclaren-w1',
+[edit 14] REPLACE WITH:
+    'mclaren-w1',
+    'mclaren-sabre',
+[end 14]
+
+[edit 15] FIND:
+    'aston-martin-valhalla-2025',
+[edit 15] REPLACE WITH:
+    'aston-martin-valhalla-2025',
+    'apollo-arrow-2016',
+    'apollo-intensa-emozione-2019',
+[end 15]
+
+[edit 16] FIND:
+    'mclaren-750s-spider',
+[edit 16] REPLACE WITH:
+    'mclaren-750s-spider',
+    'mclaren-12c-spider',
+    'mclaren-650s-spider',
+    'mclaren-540c',
+    'mclaren-570gt',
+    'mclaren-570s-spider',
+    'mclaren-720s-spider',
+    'mclaren-artura-spider',
+[end 16]
+
+[edit 17] FIND:
+    'lamborghini-temerario-2024',
+[edit 17] REPLACE WITH:
+    'lamborghini-temerario-2024',
+    'apollo-gumpert-apollo',
+    'apollo-gumpert-apollo-sport-2007',
+    'apollo-gumpert-apollo-speed-2009',
+    'apollo-gumpert-apollo-s-2009',
+    'apollo-gumpert-tornante-2011',
+    'apollo-gumpert-apollo-enraged-2012',
+    'apollo-n-2016',
+[end 17]
+
+[edit 18] FIND:
+    'mclaren-620r',
+[edit 18] REPLACE WITH:
+    'mclaren-620r',
+    'mclaren-675lt-spider',
+    'mclaren-600lt-spider',
+    'mclaren-765lt-spider',
+[end 18]
+
+[edit 19] FIND:
+    'aston-martin-vulcan-2015',
+[edit 19] REPLACE WITH:
+    'aston-martin-vulcan-2015',
+    'apollo-gumpert-apollo-race-2007',
+    'apollo-gumpert-apollo-hybrid-2008',
+    'apollo-gumpert-apollo-r-2012',
+    'apollo-project-evo-2021',
+    'apollo-evo-2026',
+[end 19]
+
+[edit 20] FIND:
+    'aston-martin-vantage-2024',
+[edit 20] REPLACE WITH:
+    'aston-martin-vantage-2024',
+    'apollo-gumpert-explosion-2014',
+    'apollo-g2j-2022',
+[end 20]
+
+[edit 21] FIND:
+    'mclaren-gt',
+[edit 21] REPLACE WITH:
+    'mclaren-gt',
+    'mclaren-gts',
+[end 21]
+
+[edit 22] FIND:
+    'rolls-royce-ghost-series-ii-2024',
+[edit 22] REPLACE WITH:
+    'rolls-royce-ghost-series-ii-2024',
+    'apollo-evision-s-2021',
+[end 22]
+
+
+FILE: src/data/imageUrls.ts
+[edit 23] FIND:
+  ["McLaren W1", "mclaren-w1"],
+[edit 23] REPLACE WITH:
+  ["McLaren W1", "mclaren-w1"],
+  ["McLaren 12C Spider", "mclaren-12c-spider"],
+  ["McLaren 650S Spider", "mclaren-650s-spider"],
+  ["McLaren 675LT Spider", "mclaren-675lt-spider"],
+  ["McLaren 540C", "mclaren-540c"],
+  ["McLaren 570GT", "mclaren-570gt"],
+  ["McLaren 570S Spider", "mclaren-570s-spider"],
+  ["McLaren 600LT Spider", "mclaren-600lt-spider"],
+  ["McLaren 720S Spider", "mclaren-720s-spider"],
+  ["McLaren 765LT Spider", "mclaren-765lt-spider"],
+  ["McLaren GTS", "mclaren-gts"],
+  ["McLaren Artura Spider", "mclaren-artura-spider"],
+  ["McLaren Sabre", "mclaren-sabre"],
+[end 23]
+
+[edit 24] FIND:
+  ["Land Rover Defender OCTA 2024", "land-rover-defender-octa-2024"],
+[edit 24] REPLACE WITH:
+  ["Land Rover Defender OCTA 2024", "land-rover-defender-octa-2024"],
+  ["Gumpert Apollo 2005", "apollo-gumpert-apollo"],
+  ["Gumpert Apollo Sport 2007", "apollo-gumpert-apollo-sport-2007"],
+  ["Gumpert Apollo Race 2007", "apollo-gumpert-apollo-race-2007"],
+  ["Gumpert Apollo Hybrid 2008", "apollo-gumpert-apollo-hybrid-2008"],
+  ["Gumpert Apollo Speed 2009", "apollo-gumpert-apollo-speed-2009"],
+  ["Gumpert Apollo S 2009", "apollo-gumpert-apollo-s-2009"],
+  ["Gumpert Tornante 2011", "apollo-gumpert-tornante-2011"],
+  ["Gumpert Apollo Enraged 2012", "apollo-gumpert-apollo-enraged-2012"],
+  ["Gumpert Apollo R 2012", "apollo-gumpert-apollo-r-2012"],
+  ["Gumpert Explosion 2014", "apollo-gumpert-explosion-2014"],
+  ["Apollo N 2016", "apollo-n-2016"],
+  ["Apollo Arrow 2016", "apollo-arrow-2016"],
+  ["Apollo Intensa Emozione 2019", "apollo-intensa-emozione-2019"],
+  ["Apollo Project EVO 2021", "apollo-project-evo-2021"],
+  ["Apollo EVision S 2021", "apollo-evision-s-2021"],
+  ["Apollo G2J 2022", "apollo-g2j-2022"],
+  ["Apollo EVO 2026", "apollo-evo-2026"],
+[end 24]
+
+[edit 25] FIND:
+  'land rover',
+[edit 25] REPLACE WITH:
+  'land rover',
+  'apollo',
+[end 25]
+
+
+FILE: src/data/imageViews.ts
+[edit 26] FIND:
+  "Aston Martin DB11 AMR 2018",
+[edit 26] REPLACE WITH:
+  "Aston Martin DB11 AMR 2018",
+  "McLaren 12C Spider",
+  "McLaren 650S Spider",
+  "McLaren 675LT Spider",
+  "McLaren 540C",
+  "McLaren 570GT",
+  "McLaren 570S Spider",
+  "McLaren 600LT Spider",
+  "McLaren 720S Spider",
+  "McLaren 765LT Spider",
+  "McLaren GTS",
+  "McLaren Artura Spider",
+  "McLaren Sabre",
+  "Gumpert Apollo 2005",
+  "Gumpert Apollo Sport 2007",
+  "Gumpert Apollo Race 2007",
+  "Gumpert Apollo Hybrid 2008",
+  "Gumpert Apollo Speed 2009",
+  "Gumpert Apollo S 2009",
+  "Gumpert Tornante 2011",
+  "Gumpert Apollo Enraged 2012",
+  "Gumpert Apollo R 2012",
+  "Gumpert Explosion 2014",
+  "Apollo N 2016",
+  "Apollo Arrow 2016",
+  "Apollo Intensa Emozione 2019",
+  "Apollo Project EVO 2021",
+  "Apollo EVision S 2021",
+  "Apollo G2J 2022",
+  "Apollo EVO 2026",
+[end 26]
+
+
+FILE: src/lib/units.ts
+[edit 27] FIND:
+const THIN_SPACE = '\u2009';
+[edit 27] REPLACE WITH:
+const THIN_SPACE = '\u2009';
+
+/** In the car data a 0 for hp, torque, range or price means "not published". Returns null for it, so it shows as a dash. */
+export function known(value: number | null | undefined): number | null {
+  return typeof value === 'number' && value > 0 ? value : null;
+}
+[end 27]
+
+
+FILE: src/lib/format.ts
+[edit 28] FIND:
+  kmToMiles,
+[edit 28] REPLACE WITH:
+  kmToMiles,
+  known,
+[end 28]
+
+[edit 29] FIND:
+export function getDriveLayout(drive: DriveType): '2WD' | '4WD' {
+[edit 29] REPLACE WITH:
+export function getDriveLayout(drive: DriveType): '2WD' | '4WD' | null {
+  if (drive === 'Not published') return null;
+[end 29]
+
+[edit 30] FIND:
+  return `${getDriveLayout(drive)} (${drive})`;
+[edit 30] REPLACE WITH:
+  const layout = getDriveLayout(drive);
+  return layout ? `${layout} (${drive})` : drive;
+[end 30]
+
+[edit 31] FIND:
+export function formatHpPsKw(hp: number): string {
+[edit 31] REPLACE WITH:
+export function formatHpPsKw(hp: number): string {
+  if (!known(hp)) return EM_DASH;
+[end 31]
+
+[edit 32] FIND:
+export function formatTorque(nm: number): string {
+[edit 32] REPLACE WITH:
+export function formatTorque(nm: number): string {
+  if (!known(nm)) return EM_DASH;
+[end 32]
+
+[edit 33] FIND:
+export function formatRange(rangeKm: number, basis: string): string {
+[edit 33] REPLACE WITH:
+export function formatRange(rangeKm: number, basis: string): string {
+  if (!known(rangeKm)) return EM_DASH;
+[end 33]
+
+[edit 34] FIND:
+export function formatPriceCompact(usd: number, isEstimate: boolean): string {
+[edit 34] REPLACE WITH:
+export function formatPriceCompact(usd: number, isEstimate: boolean): string {
+  if (!known(usd)) return EM_DASH;
+[end 34]
+
+
+FILE: src/lib/filters.ts
+[edit 35] FIND:
+    if (!filters.drivetrains.includes(layout)) return false;
+[edit 35] REPLACE WITH:
+    if (!layout || !filters.drivetrains.includes(layout)) return false;
+[end 35]
+
+[edit 36] FIND:
+  if (skipGroup !== 'lsd' && filters.lsd !== null) {
+[edit 36] REPLACE WITH:
+  if (skipGroup !== 'lsd' && filters.lsd !== null) {
+    if (car.lsd.unpublished) return false;
+[end 36]
+
+[edit 37] FIND:
+  if (skipGroup !== 'priceRange') {
+[edit 37] REPLACE WITH:
+  // An untouched price slider hides nothing, so a car without a published price stays visible.
+  const priceTouched = filters.priceRange[0] !== MIN_PRICE_USD || filters.priceRange[1] !== MAX_PRICE_USD;
+  if (skipGroup !== 'priceRange' && priceTouched) {
+[end 37]
+
+[edit 38] FIND:
+    }
+    if (va !== vb) return (va - vb) * mult;
+[edit 38] REPLACE WITH:
+    }
+    // 0 = not published: always last, in both directions.
+    if (va !== vb && (va === 0 || vb === 0)) return va === 0 ? 1 : -1;
+    if (va !== vb) return (va - vb) * mult;
+[end 38]
+
+
+FILE: src/lib/filterExtras.ts
+[edit 39] FIND:
+import type { BrandId, Car, DriveType } from '../types/car';
+[edit 39] REPLACE WITH:
+import type { BrandId, Car, DriveType } from '../types/car';
+import { known } from './units';
+[end 39]
+
+[edit 40] FIND:
+  byd: 'China',
+[edit 40] REPLACE WITH:
+  byd: 'China',
+  apollo: 'Germany',
+[end 40]
+
+[edit 41] FIND:
+  if (!b) return null;
+[edit 41] REPLACE WITH:
+  if (!b) return null;
+  if (!known(b.nominalVoltageV) && !/800/.test(b.architecture)) return null;
+[end 41]
+
+[edit 42] FIND:
+  return kg ? Math.round((car.output.hp / kg) * 1000) : null;
+[edit 42] REPLACE WITH:
+  const hp = known(car.output.hp);
+  return kg && hp ? Math.round((hp / kg) * 1000) : null;
+[end 42]
+
+[edit 43] FIND:
+  if (skip !== 'hpRange' && !inRange(car.output.hp, s, 'hpRange')) return false;
+  if (skip !== 'torqueRange' && !inRange(car.output.torqueNm, s, 'torqueRange')) return false;
+[edit 43] REPLACE WITH:
+  if (skip !== 'hpRange' && !inRange(known(car.output.hp), s, 'hpRange')) return false;
+  if (skip !== 'torqueRange' && !inRange(known(car.output.torqueNm), s, 'torqueRange')) return false;
+[end 43]
+
+[edit 44] FIND:
+  if (skip !== 'rangeKmRange' && !inRange(car.rangeEfficiency.rangeKm, s, 'rangeKmRange')) return false;
+[edit 44] REPLACE WITH:
+  if (skip !== 'rangeKmRange' && !inRange(known(car.rangeEfficiency.rangeKm), s, 'rangeKmRange')) return false;
+[end 44]
+
+
+FILE: src/components/CarCard.tsx
+[edit 45] FIND:
+import { formatThinNumber } from '../lib/units';
+[edit 45] REPLACE WITH:
+import { formatThinNumber, known } from '../lib/units';
+[end 45]
+
+[edit 46] FIND:
+                {formatThinNumber(car.output.hp)}
+[edit 46] REPLACE WITH:
+                {formatThinNumber(known(car.output.hp))}
+[end 46]
+
+
+FILE: src/components/GenerationCard.tsx
+[edit 47] FIND:
+import { EM_DASH, formatThinNumber } from '../lib/units';
+[edit 47] REPLACE WITH:
+import { EM_DASH, formatThinNumber, known } from '../lib/units';
+[end 47]
+
+[edit 48] FIND:
+              {formatThinNumber(car.output.hp)}
+[edit 48] REPLACE WITH:
+              {formatThinNumber(known(car.output.hp))}
+[end 48]
+
+
+FILE: src/components/PowerCurve.tsx
+[edit 49] FIND:
+import { formatThinNumber } from '../lib/units';
+[edit 49] REPLACE WITH:
+import { formatThinNumber, known } from '../lib/units';
+[end 49]
+
+[edit 50] FIND:
+            const pct = Math.max(14, Math.round((car.output.hp / maxHp) * 100));
+[edit 50] REPLACE WITH:
+            const pct = !known(car.output.hp) ? 0 : Math.max(14, Math.round((car.output.hp / maxHp) * 100));
+[end 50]
+
+[edit 51] FIND:
+                  {formatThinNumber(car.output.hp)}
+[edit 51] REPLACE WITH:
+                  {formatThinNumber(known(car.output.hp))}
+[end 51]
+
+
+FILE: src/components/PowerCurveAll.tsx
+[edit 52] FIND:
+import { formatThinNumber } from '../lib/units';
+[edit 52] REPLACE WITH:
+import { formatThinNumber, known } from '../lib/units';
+[end 52]
+
+[edit 53] FIND:
+            const pct = Math.max(6, Math.round((car.output.hp / maxHp) * 100));
+[edit 53] REPLACE WITH:
+            const pct = !known(car.output.hp) ? 0 : Math.max(6, Math.round((car.output.hp / maxHp) * 100));
+[end 53]
+
+[edit 54] FIND:
+                  {formatThinNumber(car.output.hp)}{' '}
+[edit 54] REPLACE WITH:
+                  {formatThinNumber(known(car.output.hp))}{' '}
+[end 54]
+
+
+FILE: src/components/CompareTable.tsx
+[edit 55] FIND:
+import { EM_DASH, formatThinNumber } from '../lib/units';
+[edit 55] REPLACE WITH:
+import { EM_DASH, formatThinNumber, known } from '../lib/units';
+[end 55]
+
+[edit 56] FIND:
+        getValue: (c) => `${formatPriceCompact(c.price.launchUSD, c.price.isEstimate)} — ${c.price.note}`,
+        getNumeric: (c) => c.price.launchUSD,
+[edit 56] REPLACE WITH:
+        getValue: (c) =>
+          known(c.price.launchUSD)
+            ? `${formatPriceCompact(c.price.launchUSD, c.price.isEstimate)} — ${c.price.note}`
+            : c.price.note,
+        getNumeric: (c) => known(c.price.launchUSD),
+[end 56]
+
+[edit 57] FIND:
+      { label: 'Power (hp · PS · kW)', getValue: (c) => formatHpPsKw(c.output.hp), getNumeric: (c) => c.output.hp, prefer: 'higher' },
+      { label: 'Torque (Nm · lb-ft)', getValue: (c) => formatTorque(c.output.torqueNm), getNumeric: (c) => c.output.torqueNm, prefer: 'higher' },
+[edit 57] REPLACE WITH:
+      { label: 'Power (hp · PS · kW)', getValue: (c) => formatHpPsKw(c.output.hp), getNumeric: (c) => known(c.output.hp), prefer: 'higher' },
+      { label: 'Torque (Nm · lb-ft)', getValue: (c) => formatTorque(c.output.torqueNm), getNumeric: (c) => known(c.output.torqueNm), prefer: 'higher' },
+[end 57]
+
+[edit 58] FIND:
+            ? `Yes — ${c.lsd.type ?? 'LSD'}${c.lsd.location ? ` (${c.lsd.location})` : ''}`
+[edit 58] REPLACE WITH:
+            ? `Yes — ${c.lsd.type ?? 'LSD'}${c.lsd.location ? ` (${c.lsd.location})` : ''}`
+            : c.lsd.unpublished
+            ? 'Not published'
+[end 58]
+
+[edit 59] FIND:
+        getNumeric: (c) => c.rangeEfficiency.rangeKm,
+[edit 59] REPLACE WITH:
+        getNumeric: (c) => known(c.rangeEfficiency.rangeKm),
+[end 59]
+
+
+FILE: src/pages/Compare.tsx
+[edit 60] FIND:
+import { formatThinNumber } from '../lib/units';
+[edit 60] REPLACE WITH:
+import { formatThinNumber, known } from '../lib/units';
+[end 60]
+
+[edit 61] FIND:
+                      {formatThinNumber(car.output.hp)} hp
+[edit 61] REPLACE WITH:
+                      {formatThinNumber(known(car.output.hp))} hp
+[end 61]
+
+
+FILE: src/pages/CarDetail.tsx
+[edit 62] FIND:
+  formatThinNumber,
+[edit 62] REPLACE WITH:
+  formatThinNumber, known,
+[end 62]
+
+[edit 63] FIND:
+        ? `Yes — ${car.lsd.type ?? 'LSD'}${car.lsd.location ? ` (${car.lsd.location})` : ''}`
+[edit 63] REPLACE WITH:
+        ? `Yes — ${car.lsd.type ?? 'LSD'}${car.lsd.location ? ` (${car.lsd.location})` : ''}`
+        : car.lsd.unpublished
+        ? 'Not published'
+[end 63]
+
+[edit 64] FIND:
+      value: car.aero.activeAero.length > 0 ? car.aero.activeAero.join(' · ') : 'Fixed aero',
+[edit 64] REPLACE WITH:
+      value: car.aero.activeAero.length > 0
+          ? car.aero.activeAero.join(' · ')
+          : car.aero.downforce === 'Not published'
+          ? EM_DASH
+          : 'Fixed aero',
+[end 64]
+
+[edit 65] FIND:
+  const ps = hpToPs(car.output.hp);
+  const lbFt = nmToLbFt(car.output.torqueNm);
+[edit 65] REPLACE WITH:
+  const ps = hpToPs(known(car.output.hp));
+  const lbFt = nmToLbFt(known(car.output.torqueNm));
+[end 65]
+
+[edit 66] FIND:
+              {formatThinNumber(car.output.hp)}
+[edit 66] REPLACE WITH:
+              {formatThinNumber(known(car.output.hp))}
+[end 66]
+
+[edit 67] FIND:
+              {formatThinNumber(car.output.torqueNm)}
+[edit 67] REPLACE WITH:
+              {formatThinNumber(known(car.output.torqueNm))}
+[end 67]
+
+[edit 68] FIND:
+              {powertrainBrief}, sending power to {formatDriveLabel(car.drivetrain.drive)} via{' '}
+              {car.transmission.label}.
+[edit 68] REPLACE WITH:
+              {powertrainBrief}
+              {car.drivetrain.drive === 'Not published'
+                ? '. Technical figures were not published.'
+                : `, sending power to ${formatDriveLabel(car.drivetrain.drive)} via ${car.transmission.label}.`}
+[end 68]
+
+[edit 69] FIND:
+                      }`
+[edit 69] REPLACE WITH:
+                      }`
+                    : car.lsd.unpublished
+                    ? 'Not published'
+[end 69]
+
+
+FILE: src/pages/IconFamily.tsx
+[edit 70] FIND:
+import { formatThinNumber, kmhToMph } from '../lib/units';
+[edit 70] REPLACE WITH:
+import { formatThinNumber, kmhToMph, known } from '../lib/units';
+[end 70]
+
+[edit 71] FIND:
+              {formatThinNumber(peakHp)}
+[edit 71] REPLACE WITH:
+              {formatThinNumber(known(peakHp))}
+[end 71]
+
+[edit 72] FIND:
+              {formatThinNumber(peakSpeed)}
+[edit 72] REPLACE WITH:
+              {formatThinNumber(known(peakSpeed))}
+[end 72]
+
+[edit 73] FIND:
+              Top Speed · {formatThinNumber(kmhToMph(peakSpeed))} mph
+[edit 73] REPLACE WITH:
+              Top Speed · {formatThinNumber(kmhToMph(known(peakSpeed)))} mph
+[end 73]
+
+
+FILE: src/pages/Icons.tsx
+[edit 74] FIND:
+import { formatThinNumber } from '../lib/units';
+[edit 74] REPLACE WITH:
+import { formatThinNumber, known } from '../lib/units';
+[end 74]
+
+[edit 75] FIND:
+                          Peak {formatThinNumber(peakHp)} hp
+[edit 75] REPLACE WITH:
+                          Peak {formatThinNumber(known(peakHp))} hp
+[end 75]
+
+
+FILE: src/data/index.test.ts
+[edit 76] FIND:
+} from '../lib/stats';
+[edit 76] REPLACE WITH:
+} from '../lib/stats';
+import { formatDriveLabel, formatHpPsKw, formatPriceCompact, formatRange, formatTorque } from '../lib/format';
+import { DEFAULT_FILTERS, filterAndSortCars, sortCars } from '../lib/filters';
+import { SEGMENT_BY_ID } from './segments';
+import { SERIES_BY_ID } from './seriesOrder';
+[end 76]
+
+[edit 77] FIND:
+test('dataset contains all 242 cars across 13 brands with unique ids and slugs', () => {
+  assert.equal(ALL_CARS.length, 242);
+[edit 77] REPLACE WITH:
+test('dataset contains all 271 cars across 14 brands with unique ids and slugs', () => {
+  assert.equal(ALL_CARS.length, 271);
+[end 77]
+
+[edit 78] FIND:
+    assert.ok(car.price.launchUSD > 0);
+[edit 78] REPLACE WITH:
+    // 0 = price not published; only allowed for Apollo
+    assert.ok(car.price.launchUSD > 0 || (car.brand === 'apollo' && car.price.launchUSD === 0));
+[end 78]
+
+[edit 79] FIND:
+  assert.equal(summaries.mclaren.count, 17);
+[edit 79] REPLACE WITH:
+  assert.equal(summaries.mclaren.count, 29);
+  assert.equal(summaries.apollo.count, 17);
+[end 79]
+
+[edit 80] FIND:
+  assert.equal(ICON_FAMILIES.length, 81);
+[edit 80] REPLACE WITH:
+  assert.equal(ICON_FAMILIES.length, 85);
+[end 80]
+
+[edit 81] FIND:
+  assert.equal(stats.brandCount, 13);
+  assert.equal(stats.modelCount, 242);
+[edit 81] REPLACE WITH:
+  assert.equal(stats.brandCount, 14);
+  assert.equal(stats.modelCount, 271);
+[end 81]
+
+[edit 82] FIND:
+  assert.equal(fallback.brand, 'porsche');
+});
+
+[edit 82] REPLACE WITH:
+  assert.equal(fallback.brand, 'porsche');
+});
+
+test('the 12 added McLarens are complete and only the Sabre has unpublished 0-100 and weight', () => {
+  const added = ['12c-spider', '650s-spider', '675lt-spider', '540c', '570gt', '570s-spider', '600lt-spider',
+    '720s-spider', '765lt-spider', 'gts', 'artura-spider', 'sabre'].map((s) => `mclaren-${s}`);
+  for (const id of added) {
+    const car = ALL_CARS.find((c) => c.id === id);
+    assert.ok(car, `missing ${id}`);
+    assert.ok(car.output.hp > 0 && SERIES_BY_ID[id] && SEGMENT_BY_ID[id]);
+    assert.equal(car.performance.zeroTo100KmhSec === null, id === 'mclaren-sabre');
+    assert.equal(car.performance.curbWeightKg === null, id === 'mclaren-sabre');
+  }
+});
+
+test('unpublished Apollo figures show a dash, are ignored by touched sliders and sort last', () => {
+  const g2j = ALL_CARS.find((c) => c.id === 'apollo-g2j-2022');
+  assert.ok(g2j);
+  assert.equal(formatHpPsKw(g2j.output.hp), '—');
+  assert.equal(formatTorque(g2j.output.torqueNm), '—');
+  assert.equal(formatPriceCompact(g2j.price.launchUSD, true), '—');
+  assert.equal(formatRange(g2j.rangeEfficiency.rangeKm, 'Estimated'), '—');
+  assert.equal(formatDriveLabel(g2j.drivetrain.drive), 'Not published');
+  assert.ok(filterAndSortCars(ALL_CARS, DEFAULT_FILTERS).some((c) => c.id === g2j.id));
+  const cheap = filterAndSortCars(ALL_CARS, { ...DEFAULT_FILTERS, priceRange: [10_000, 100_000] });
+  assert.ok(cheap.length > 0 && cheap.every((c) => c.price.launchUSD > 0));
+  for (const field of ['hp', 'launchUSD'] as const) {
+    for (const dir of ['asc', 'desc'] as const) {
+      const last = sortCars(ALL_CARS, field, dir).at(-1)!;
+      assert.equal(field === 'hp' ? last.output.hp : last.price.launchUSD, 0);
+    }
+  }
+});
+
+[end 82]
+
+
+FILE: src/lib/filters.test.ts
+[edit 83] FIND:
+test('getLiveBrandCounts covers all 13 brands and new filter options/presets match dataset', () => {
+[edit 83] REPLACE WITH:
+test('getLiveBrandCounts covers all 14 brands and new filter options/presets match dataset', () => {
+[end 83]
+
+
+=====================================================================
+STEP 4 - CHECK IT YOURSELF
+=====================================================================
+Run every test file with: npx tsx --test <file>   (all src/data/*.test.ts and src/lib/*.test.ts), then npx tsc --noEmit, then the production build. Fix anything that fails without weakening a test.
+Expected: 271 cars, 14 brands, McLaren 29, Apollo 17, 85 icon families, 37 tests pass.
+In the headless browser, at 1280 px and at 390 px phone width, open /, /#/lineup, a car page, /#/icons, /#/compare and /#/manifest: no console errors, no "NaN", "undefined" or "null" on the page.
+Also: Home shows 14 brands and 271 models; the brand menu, filter panel and footer contain Apollo; country Germany includes Apollo.
+/#/lineup/g2j-2022 shows dashes and "Not published", never 0 or "$0".
+/#/lineup/sabre shows a dash for 0-100 and weight.
+/#/lineup/720s-spider shows the 12-car Super Series bar. /#/lineup/gumpert-apollo shows a 9-car Gumpert Apollo bar.
+/#/icons/apollo-line-hypercars opens. Compare apollo-g2j-2022 with apollo-evo-2026: the G2J never wins a row on a missing figure.
+With all filters cleared the lineup shows 271 cars; with the price slider moved, cars without a price disappear.
+
+=====================================================================
+FINAL REPORT (short)
+=====================================================================
+Files changed, test counts, build result, click-test results, any FIND text that did not match, and any value you know to be wrong (say so, do not change it silently). Do not paste whole files.
